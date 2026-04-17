@@ -1,0 +1,56 @@
+# Design System Arctic Clarity - Konfiguracja dla Cursor / Tailwind CSS
+
+Ten dokument zawiera kluczowe tokeny wizualne systemu projektowego **Arctic Clarity**, które możesz wykorzystać do konfiguracji swojej aplikacji.
+
+## 1. Paleta Kolorów (Tailwind CSS Config)
+Skopiuj te wartości do sekcji `theme.extend.colors` w pliku `tailwind.config.js`:
+
+```javascript
+colors: {
+  arctic: {
+    primary: '#4DD0E1',    // Jasny, lodowy błękit (Main Brand Color)
+    dark: '#006973',       // Głęboki morski (Primary Buttons / Text)
+    bg: '#F6FAFE',         // Jasny błękit tła (Light Mode Background)
+    surface: '#FFFFFF',    // Czysta biel kart i kontenerów
+    accent: '#BCC9CB',     // Kolor pomocniczy (Inactive Navigation / Borders)
+    void: '#0B1416',       // Głęboka czerń/granat (Dark Mode Background)
+    ice: '#E4E9ED',        // Hover state / Secondary backgrounds
+  },
+  status: {
+    fresh: '#26A69A',      // Zielony (Świeże produkty)
+    expiring: '#FFB74D',   // Pomarańczowy (Kończąca się data)
+    critical: '#EF5350',   // Czerwony (Przeterminowane)
+  }
+}
+```
+
+## 2. Typografia
+Zalecana czcionka: **Manrope** (Google Fonts).
+
+- **Główne nagłówki:** `font-['Manrope'] font-bold tracking-tight text-arctic-dark`
+- **Body text:** `font-['Manrope'] font-medium text-slate-700`
+- **Etykiety (Navigation):** `font-['Inter'] text-[10px] font-semibold tracking-widest uppercase`
+
+## 3. Komponenty i Style (Utility Classes)
+
+### Karty i Kontenery:
+- `bg-white/70 backdrop-blur-xl rounded-[2rem] border border-white/20 shadow-lg`
+
+### Przyciski:
+- **Główny:** `bg-gradient-to-br from-[#006973] to-[#4DD0E1] text-white rounded-full font-bold transition-transform active:scale-95`
+- **Wtórny (Glass):** `bg-white/20 backdrop-blur-md border border-white/30 text-arctic-dark rounded-full`
+
+### Efekt "Frost" (Glassmorphism):
+```css
+.frost-effect {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+```
+
+## 4. Założenia Wizualne
+- **Zaokrąglenia (Roundness):** Duże promienie (`rounded-[2rem]` dla kart, `rounded-full` dla przycisków).
+- **Warstwowanie:** Wykorzystanie `tonal layering` (nakładanie półprzezroczystych warstw błękitu) zamiast ciężkich cieni.
+- **Ikony:** Styl liniowy (Outlined), najlepiej z biblioteki Material Symbols.

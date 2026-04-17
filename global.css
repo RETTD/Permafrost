@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Web: domyślna typografia Frost & Clarity (NativeWind na iOS/Android przez className) */
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+}

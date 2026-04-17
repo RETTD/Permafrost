@@ -1,0 +1,64 @@
+---
+description: Frost & Clarity — paleta, Tailwind/NativeWind, typografia (DESIGN.md)
+alwaysApply: true
+---
+
+# The Digital Permafrost — zasady UI (Tailwind / NativeWind)
+
+Źródło prawdy: `imagesAI/DESIGN.md`. W kodzie React Native używaj **`className`** (NativeWind) z tokenami z `tailwind.config.js`.
+
+## Kolory (Arctic Palette)
+
+- **Intencje / CTA:** `bg-primary`, duże tła „lodowe”: `bg-primary-container`.
+- **Powierzchnie (warstwy):** `bg-surface` → `bg-surface-container-low` → `bg-surface-container-lowest` (karty).
+- **Tekst:** `text-on-surface` — **nie** używaj czystego `#000` / `text-black` do treści.
+- **Ostrzeżenia / świeżość:** `bg-tertiary-container` (ciepły akcent przy chłodnej palecie).
+- **Ghost border (dostępność):** `border-outline-variant/15` zamiast twardych linii.
+
+## Zasady „No-Line”
+
+- **Zakaz** typowych `border` / `divide-y` 1px do separacji sekcji. Separuj **zmianą tła** (`surface` vs `surface-container-low`).
+- Listy: **odstępy** (`gap-3`, `space-y-3`) lub naprzemienne tła — **bez** dividerów.
+
+## Glass & gradient
+
+- Pasek nawigacji / nagłówki modali: szkło — np. `backdrop-blur-glass` + półprzezroczyste `bg-surface-container-lowest/70` (w RN często `expo-blur` + View).
+- **Primary CTA:** gradient `from-primary to-primary-container`, tekst biały, **`rounded-full`**.
+
+## Typografia
+
+Fonty ładuje `src/providers/fonts-provider.tsx` (`@expo-google-fonts/manrope` + `inter`). Klasy `font-*` muszą używać **tych samych nazw co w RN** (`Manrope_700Bold`, `Inter_400Regular`, …).
+
+- **Hero / liczby:** `font-display text-display-lg` (Manrope 700).
+- **Tytuły kategorii:** `font-headline text-headline-md` (Manrope 600).
+- **Treść:** `font-body text-body-md` (Inter 400).
+- **Pogrubienia w body:** `font-body-semibold` / `font-body-bold`.
+- **Metadane / labelki:** `font-body-medium text-label-sm tracking-label`.
+
+## Przyciski (skrót)
+
+- Primary: gradient `from-primary to-primary-container`, `rounded-full`, tekst biały.
+- Secondary: `bg-secondary-container text-on-secondary-container`, bez obramowania.
+- Tertiary: sam tekst `text-primary`.
+
+## Zaokrąglenia
+
+- Karty główne: `rounded-card` (1.5rem).
+- Zagnieżdżenia: `rounded-nested` (1rem).
+- Pola: `rounded-input` (0.75rem).
+- **Unikaj** `rounded-sm` i ostrzejszych jako domyślnych dla kontenerów — system jest „miękki”.
+
+## Cienie
+
+- Domyślnie **tonal layering** (warstwy powierzchni), nie ciężki cień.
+- Lekki float: `shadow-ambient`.
+
+## Spacing
+
+- Gdy layout jest „ciasny”, dokładaj powietrza — m.in. token **`p-frost-10`** / **`px-frost-10`** (3.5rem) zgodnie z DESIGN.md.
+
+## Don’t (skrót)
+
+- Nie `border-b` / `divide-*` jako główny separator.
+- Nie `text-black` dla copy.
+- Nie ostre rogi na głównych kartach.
